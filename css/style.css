@@ -1,0 +1,364 @@
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+html {
+  scroll-behavior: smooth;
+}
+body {
+  font-family: 'Lato', sans-serif;
+  font-size: 1rem;
+  line-height: 1.5;
+  background-color: #FBF7F2;
+  color: #2B211D;
+}
+
+h1, h2, h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+}
+nav, .btn {
+  font-family: 'Lato', sans-serif;
+  font-weight: 600;
+}
+header{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  background-color: #6B3E2E;
+}
+a{
+  text-decoration: none;
+  color: #FBF7F2;
+}
+a:focus-visible {
+  outline: 3px solid #C98B3C;
+  outline-offset: 4px;
+}
+nav{
+  display: flex;
+  gap: 15px;
+}
+nav a {
+  position: relative;
+  transition: color 0.3s ease;
+}
+nav a:hover {
+  color: #E8D5C4;
+}
+nav a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -5px;
+  width: 0;
+  height: 2px;
+  background-color: #C98B3C;
+  transition: width 0.3s ease;
+}
+nav a:hover::after {
+  width: 100%;
+}
+#accueil{
+  background-image: 
+  linear-gradient(
+      rgba(43, 33, 29, 0.25),
+      rgba(43, 33, 29, 0.25)
+    ),
+  url(../images/hero/hero_salon.webp);
+  background-size: cover;
+  background-position: center;
+  background-repeat: no-repeat;
+  min-height: 50vh;
+  padding: 30px;
+  padding-top: 60px;
+  color: #FBF7F2;
+  display: flex;
+  align-items: center;
+}
+h1{
+  font-size: 3rem;
+  margin-bottom: 15px;
+}
+.text_hero p{
+margin-bottom: 30px;
+}
+.btn {
+  display: inline-block;
+  background-color: #C98B3C;
+  color: #2B211D;
+  border-radius: 10px;
+  padding: 12px 18px;
+  font-weight: 600;
+  transition: all 0.3s ease;
+}
+.btn:hover {
+  background-color: #FBF7F2;
+  transform: translateY(-3px);
+  box-shadow: 0 5px 12px rgba(43, 33, 29, 0.2);
+}
+.apropos{
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 20px;
+  padding-left: 20px;
+}
+h2 {
+  padding: 20px;
+  margin-bottom: 5px;
+}
+.apropos img{
+  width: 50%;
+  height: auto;
+  object-fit: cover;
+  border-radius: 20px;
+  box-shadow: 0 6px 18px rgba(43, 33, 29, 0.12);
+}
+.apropos p{
+  text-align: center;
+  padding: 25px;
+  font-size: 1.125rem;
+  line-height: 1.7;
+}
+.services{
+  display: grid;
+  grid-template-columns: repeat(3, 1fr); /* 3 colonnes égales */
+  gap: 1rem;
+  margin: 20px;
+}
+.services article {
+  transition: transform 0.3s ease,
+              box-shadow 0.3s ease;
+}
+.services article:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 8px 18px rgba(43, 33, 29, 0.12);
+}
+.price {
+  color: #6B3E2E;
+  font-weight: 600;
+}
+article{
+  background-color: #E8D5C4;
+  padding: 25px;
+  border-radius: 20px;
+}
+article h3{
+  padding: 10px;
+}
+article p{
+  padding: 10px;
+}
+.galerie {
+  columns: 3;
+  column-gap: 1rem;
+  margin: 20px;
+}
+.galerie img {
+  width: 100%;
+  height: auto;
+  display: block;
+  margin-bottom: 1rem;
+  break-inside: avoid;
+  border-radius: 20px;
+  transition: filter 0.3s ease;
+}
+.galerie img:hover {
+  filter: brightness(0.85);
+}
+#avis p{
+  padding: 25px;
+  max-width: 600px;
+  margin: 20px auto;
+  border: 1px solid #2B211D;
+  border-radius: 20px;
+  text-align: center;
+}
+#contact{
+  background-color: #E8D5C4;
+  padding: 20px;
+}
+footer{
+  padding: 20px;
+  text-align: center;
+  background-color: #6B3E2E;
+  color: #FBF7F2;
+}
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto;
+    transition-duration: 0.01ms !important;
+    animation-duration: 0.01ms !important;
+  }
+}
+.menu-icon {
+  display: none;
+}
+.menu-close {
+  display: none;
+}
+
+/*responsive mobile*/
+@media (max-width: 768px) {
+/*responsive header*/
+  .menu-icon {
+    display: block;
+    color: #FBF7F2;
+    font-size: 1.8rem;
+    line-height: 1;
+  }
+  .menu-close {
+  display: block;
+  color: #E8D5C4;
+  font-size: 0.9rem;
+  align-self: flex-end;
+  }
+
+  header {
+    position: relative;
+    padding: 15px;
+  }
+
+  header nav {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    width: 100%;
+    background-color: #6B3E2E;
+    flex-direction: column;
+    align-items: center;
+    gap: 20px;
+    padding: 25px;
+    z-index: 10;
+  }
+  header nav a {
+  padding: 5px;
+  }
+  header nav:target {
+    display: flex;
+  }
+  header > .btn {
+  padding: 8px 12px;
+  font-size: 0.85rem;
+  }
+  .logo {
+  font-size: 1rem;
+  }
+  /*responsive hero*/
+  #accueil {
+  min-height: 60vh;
+  padding: 30px 20px;
+  background-position: center;
+  }
+
+  h1 {
+  font-size: 2.2rem;
+  }
+
+  .text_hero p {
+  font-size: 0.95rem;
+  margin-bottom: 25px;
+  }
+  /*responsive à propos*/
+  .apropos {
+  flex-direction: column;
+  padding: 20px;
+  gap: 15px;
+  }
+
+  .apropos img {
+  width: 100%;
+  }
+
+  .apropos p {
+  padding: 15px;
+  text-align: center;
+  font-size: 1rem;
+  }
+  /* Responsive Services */
+
+  .services {
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+  margin: 15px;
+  }
+
+  .services article {
+  padding: 15px;
+  }
+
+  .services article h3 {
+  padding: 5px;
+  font-size: 1.1rem;
+  }
+
+  .services article p {
+  padding: 5px;
+  font-size: 0.9rem;
+  }
+  /* Responsive Galerie */
+
+  .galerie {
+  columns: 2;
+  column-gap: 12px;
+  margin: 15px;
+  }
+
+  .galerie img {
+  margin-bottom: 12px;
+  border-radius: 12px;
+  }
+  /* Responsive Avis */
+
+  #avis p {
+  max-width: 100%;
+  margin: 15px;
+  padding: 20px;
+  font-size: 0.95rem;
+  line-height: 1.6;
+  }
+  /* Responsive Contact */
+
+  #contact {
+  padding: 25px 20px;
+  }
+
+  #contact h2 {
+  padding: 15px 0;
+  margin-bottom: 8px;
+  font-size: 1.7rem;
+  }
+
+  #contact p {
+  font-size: 1rem;
+  margin: 6px 0;
+  }
+
+  #contact .btn {
+  padding: 10px 14px;
+  margin: 10px 8px 0 0;
+  }
+  /* Responsive Footer */
+
+  footer a {
+  display: inline-block;
+  margin: 5px 8px;
+  font-size: 0.9rem;
+  padding: 5px;
+  }
+  footer {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 15px;
+  padding: 25px 15px;
+  text-align: center;
+  }
+}
